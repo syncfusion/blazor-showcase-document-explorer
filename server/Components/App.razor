@@ -1,4 +1,8 @@
 ﻿@inject NavigationManager Urihelper
+@code {
+    // Lets <base href> follow the PathBase set for container hosting ("/" when run locally)
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,7 +40,7 @@
             events.forEach(event => document.addEventListener(event, loadGTM, { once: true }));
         });
     </script>
-    <base href="/" />
+    <base href="@($"{HttpContext?.Request.PathBase}/")" />
     <link href="https://showcase.syncfusion.com/document-explorer/blazor/" rel="canonical" />
     <meta property="og:title" content="Blazor Document Explorer Showcase example | Syncfusion Demos" />
     <meta property="og:description" content="The showcase for Blazor Document Explorer, allows users to manage the file system, perform common file operations, and opens Word, RTF & Power Point documents." />

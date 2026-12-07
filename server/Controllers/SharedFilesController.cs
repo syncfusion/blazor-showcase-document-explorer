@@ -36,7 +36,7 @@ namespace DocumentExplorer.Controllers
         {
             this.basePath = hostingEnvironment.ContentRootPath;
             this.operation = new PhysicalFileProvider();
-            this.operation.RootFolder(this.basePath + "\\wwwroot\\SharedFiles"); // Data\\Files denotes in which files and folders are available.
+            this.operation.RootFolder(this.basePath + "/wwwroot/SharedFiles"); // Data/Files denotes in which files and folders are available.
         }
 
         // Processing the File Manager operations
@@ -97,7 +97,7 @@ namespace DocumentExplorer.Controllers
         [Route("GetPreviewImage")]
         public IActionResult GetPreviewImage(FileManagerFilterContent args)
         {
-            string baseFolder = this.basePath + "\\wwwroot\\SharedFiles";
+            string baseFolder = this.basePath + "/wwwroot/SharedFiles";
 
             try
             {

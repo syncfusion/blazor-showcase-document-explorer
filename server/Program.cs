@@ -25,6 +25,7 @@ builder.Services.AddServerSideBlazor().AddHubOptions(o => { o.MaximumReceiveMess
 builder.Services.AddSyncfusionBlazor();
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient();
+builder.Services.AddScoped<DocumentExplorer.Data.ApiUrl>();
 builder.Services.AddSession();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddCors(options =>
@@ -45,7 +46,19 @@ if (File.Exists(Directory.GetCurrentDirectory() + "/SyncfusionLicense.txt"))
     string licenseKey = System.IO.File.ReadAllText(Directory.GetCurrentDirectory() + "/SyncfusionLicense.txt");
     SyncfusionLicenseProvider.RegisterLicense(licenseKey);
 }
+// Container hosting: the license key can come from the SYNCFUSION_LICENSE environment variable
+else if (!string.IsNullOrWhiteSpace(builder.Configuration["SYNCFUSION_LICENSE"]))
+{
+    SyncfusionLicenseProvider.RegisterLicense(builder.Configuration["SYNCFUSION_LICENSE"]);
+}
 var app = builder.Build();
+
+// Container hosting: the app is served under a sub-path (set by the PathBase environment variable)
+var pathBase = app.Configuration["PathBase"];
+if (!string.IsNullOrEmpty(pathBase))
+{
+    app.UsePathBase(pathBase);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -55,7 +68,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Behind Cloudflare the container only receives HTTP, so skip the redirect there
+if (string.IsNullOrEmpty(pathBase))
+{
+    app.UseHttpsRedirection();
+}
 app.UseSession();
 app.MapStaticAssets();
 app.UseAntiforgery();

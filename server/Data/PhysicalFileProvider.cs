@@ -986,7 +986,7 @@ namespace DocumentExplorer.Data
                     if (uploadFiles != null)
                     {
                         string name = ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"');
-                        string fullName = Path.Combine((basePath + "\\Files\\"), name);
+                        string fullName = Path.Combine((basePath + "/Files/"), name);
                         if (action == "save")
                         {
                             if (!System.IO.File.Exists(fullName))

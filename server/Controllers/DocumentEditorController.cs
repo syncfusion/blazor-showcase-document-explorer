@@ -27,13 +27,13 @@ namespace DocumentExplorer.Controllers
         {
             _hostingEnvironment = hostingEnvironment;
             this.basePath = _hostingEnvironment.ContentRootPath;
-            this.baseLocation = this.basePath + "\\wwwroot\\";
+            this.baseLocation = this.basePath + "/wwwroot/";
         }
 
         [Route("Import")]
         public string Import([FromBody] FileManagerDirectoryContent args)
         {
-            string fileLocation = this.baseLocation + args.Path.Replace("/", "\\");
+            string fileLocation = this.baseLocation + args.Path;
             using (FileStream fs = new FileStream(fileLocation, FileMode.Open, FileAccess.Read))
             {
                 WordDocument document = WordDocument.Load(fs, GetImportFormatType(Path.GetExtension(fileLocation).ToLower()));
