@@ -29,7 +29,7 @@ namespace DocumentExplorer.Controllers
         {
             basePath = hostingEnvironment.ContentRootPath;
             operation = new PhysicalFileProvider();
-            operation.RootFolder(this.basePath + "\\wwwroot\\VirtualConnections\\"); // Data\\Files denotes in which files and folders are available.
+            operation.RootFolder(this.basePath + "/wwwroot/VirtualConnections/"); // Data/Files denotes in which files and folders are available.
         }
 
         [Route("GetPreview")]
@@ -42,7 +42,7 @@ namespace DocumentExplorer.Controllers
                 connectionId = Guid.NewGuid().ToString(); // Generate a new unique identifier
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
-            string baseFolder = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId + "\\Files";
+            string baseFolder = this.basePath + "/wwwroot/VirtualConnections/" + connectionId + "/Files";
             this.operation.RootFolder(baseFolder);
             try
             {

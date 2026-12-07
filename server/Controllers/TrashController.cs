@@ -25,7 +25,7 @@ namespace DocumentExplorer.Controllers
         public TrashController(IWebHostEnvironment hostingEnvironment)
         {
             this.basePath = hostingEnvironment.ContentRootPath;
-            this.baseLocation = this.basePath + "\\wwwroot\\VirtualConnections\\";
+            this.baseLocation = this.basePath + "/wwwroot/VirtualConnections/";
             this.operation = new PhysicalFileProvider();
         }
 
@@ -96,7 +96,7 @@ namespace DocumentExplorer.Controllers
             cwd.FilterPath = "/";
             cwd.Permission = null;
             readResponse.CWD = cwd;
-            string jsonPath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId +"\\User\\trash.json";
+            string jsonPath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId +"/User/trash.json";
             string jsonData = System.IO.File.ReadAllText(jsonPath);
             List<TrashContents> DeletedFiles = JsonConvert.DeserializeObject<List<TrashContents>>(jsonData) ?? new List<TrashContents>();
             List<FileManagerDirectoryContent> files = new List<FileManagerDirectoryContent>();
@@ -116,7 +116,7 @@ namespace DocumentExplorer.Controllers
                 connectionId = Guid.NewGuid().ToString(); // Generate a new unique identifier
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
-            this.operation.RootFolder(this.baseLocation + connectionId + "\\Trash");
+            this.operation.RootFolder(this.baseLocation + connectionId + "/Trash");
             FileManagerResponse response;
             string[] names = new string[files.Length];
             string responseName = "";
@@ -142,7 +142,7 @@ namespace DocumentExplorer.Controllers
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
             this.operation.RootFolder(this.baseLocation + connectionId);
-            string jsonPath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId + "\\User\\trash.json";
+            string jsonPath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId + "/User/trash.json";
             string jsonData = System.IO.File.ReadAllText(jsonPath);
             List<FileManagerDirectoryContent> responseFiles =new List<FileManagerDirectoryContent>();
             List<TrashContents> DeletedFiles = JsonConvert.DeserializeObject<List<TrashContents>>(jsonData) ?? new List<TrashContents>();
@@ -168,7 +168,7 @@ namespace DocumentExplorer.Controllers
                 connectionId = Guid.NewGuid().ToString(); // Generate a new unique identifier
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
-            string jsonPath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId + "\\User\\trash.json";
+            string jsonPath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId + "/User/trash.json";
             string jsonData ="";
             string[] dirs = Directory.GetDirectories(this.baseLocation + connectionId);
             foreach (string dir in dirs)
@@ -190,7 +190,7 @@ namespace DocumentExplorer.Controllers
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
             this.operation.RootFolder(this.baseLocation + connectionId);
-            string jsonPath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId + "\\User\\trash.json";
+            string jsonPath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId + "/User/trash.json";
             string jsonData = System.IO.File.ReadAllText(jsonPath);
             string responseString = "";
             List<TrashContents> DeletedFiles = JsonConvert.DeserializeObject<List<TrashContents>>(jsonData) ?? new List<TrashContents>();
@@ -226,7 +226,7 @@ namespace DocumentExplorer.Controllers
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
             this.operation.RootFolder(this.baseLocation + connectionId);
-            string jsonPath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId + "\\User\\trash.json";
+            string jsonPath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId + "/User/trash.json";
             string jsonData = System.IO.File.ReadAllText(jsonPath);
             List<TrashContents> DeletedFiles = JsonConvert.DeserializeObject<List<TrashContents>>(jsonData) ?? new List<TrashContents>();
             List<TrashContents> searchFiles = DeletedFiles.FindAll(x => new Regex(WildcardToRegex(value), (caseSensitive ? RegexOptions.None : RegexOptions.IgnoreCase)).IsMatch(x.Name));

@@ -22,13 +22,13 @@ namespace DocumentExplorer.Controllers
         {
             _hostingEnvironment = hostingEnvironment;
             basePath = _hostingEnvironment.ContentRootPath;
-            baseLocation = basePath + "\\wwwroot\\";
+            baseLocation = basePath + "/wwwroot/";
         }
 
         [Route("ConvertToPDF")]
         public string[] ConvertToPDF([FromBody] FileManagerDirectoryContent args)
         {
-            string fileLocation = this.baseLocation + args.Path.Replace("/", "\\");
+            string fileLocation = this.baseLocation + args.Path;
             // If document get open from zip file, we have maintained the extracted document path in TargetPath property.
             if (args.TargetPath != null)
                 fileLocation = args.TargetPath;

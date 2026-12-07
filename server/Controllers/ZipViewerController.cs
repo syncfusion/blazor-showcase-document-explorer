@@ -31,14 +31,14 @@ namespace DocumentExplorer.Controllers
         {
             _hostingEnvironment = hostingEnvironment;
             this.basePath = _hostingEnvironment.ContentRootPath;
-            this.baseLocation = this.basePath + "\\wwwroot\\";
+            this.baseLocation = this.basePath + "/wwwroot/";
             // Temprorary location to store content of the zip file
-            // this.tempDir = this.basePath + "\\" + "tempZipStorage";
+            // this.tempDir = this.basePath + "/" + "tempZipStorage";
             this.tempDir = Path.GetTempPath() + "tempZipStorage";
             if (!Directory.Exists(this.tempDir))
                 Directory.CreateDirectory(this.tempDir);
             this.operation = new PhysicalFileProvider();
-            //this.operation.RootFolder(this.basePath + "\\wwwroot\\Files"); // Data\\Files denotes in which files and folders are available.
+            //this.operation.RootFolder(this.basePath + "/wwwroot/Files"); // Data/Files denotes in which files and folders are available.
             this.operation.RootFolder(this.tempDir);
         }
 

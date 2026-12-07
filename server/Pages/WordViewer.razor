@@ -79,7 +79,7 @@
         if (SubPath != null)
         {
             _topToolbar.RootName = IO.Path.GetFileName(SubPath);
-            string rooturl = NavigationManager.BaseUri + "api/ZipViewer/Root";
+            string rooturl = Api.Base + "api/ZipViewer/Root";
             string docpath = "";
             HttpResponseMessage rootresponse = await Http.GetAsync(rooturl);
             string root = await rootresponse.Content.ReadAsStringAsync();
@@ -87,14 +87,14 @@
             {
                 docpath = (root + SubPath);
             }
-            HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, NavigationManager.BaseUri + "api/DocumentEditor/OpenFromZip");
+            HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, Api.Base + "api/DocumentEditor/OpenFromZip");
             docrequest.Content = new StringContent(JsonConvert.SerializeObject(new { Path = docpath }), Encoding.UTF8, "application/json");
             docresponse = await Http.SendAsync(docrequest);
         }
         else
         {
             _topToolbar.RootName = IO.Path.GetFileName(PreviewPath);
-            HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, NavigationManager.BaseUri + "api/DocumentEditor/Import");
+            HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, Api.Base + "api/DocumentEditor/Import");
             docrequest.Content = new StringContent(JsonConvert.SerializeObject(new { Path = PreviewPath }), Encoding.UTF8, "application/json");
             docresponse = await Http.SendAsync(docrequest);
         }

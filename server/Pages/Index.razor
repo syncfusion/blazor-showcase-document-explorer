@@ -101,10 +101,10 @@
             <div id="RightLayout" class="e-right-layout">
                 @*file manager*@
                 <SfFileManager @ref="_fileManager" TValue="FileManagerDirectoryContent" Height="100%" ShowThumbnail="@(Field!="Trash")" PopupTarget="BODY" ShowTooltip =false>
-                    <FileManagerAjaxSettings Url=@(NavigationManager.BaseUri + "api/"+ (Field=="Shared"?"SharedFiles":(Field=="Trash"?"Trash":"FileManager"))+"/FileOperations")
+                    <FileManagerAjaxSettings Url=@(Api.Base + "api/"+ (Field=="Shared"?"SharedFiles":(Field=="Trash"?"Trash":"FileManager"))+"/FileOperations")
                     GetImageUrl=@(NavigationManager.BaseUri + "api/"+(Field=="Shared"?"SharedFiles":(Field=="Trash"?"Trash":"FileManager"))+"/GetImage")
                     DownloadUrl=@(NavigationManager.BaseUri + "api/"+(Field=="Shared"?"SharedFiles":(Field=="Trash"?"Trash":"FileManager"))+"/Download")
-                    UploadUrl=@(NavigationManager.BaseUri + "api/"+(Field=="Shared"?"SharedFiles":(Field=="Trash"?"Trash":"FileManager"))+"/Upload")>
+                    UploadUrl=@(Api.Base + "api/"+(Field=="Shared"?"SharedFiles":(Field=="Trash"?"Trash":"FileManager"))+"/Upload")>
                     </FileManagerAjaxSettings>
                     <FileManagerToolbarSettings ToolbarItems="@_toolItems"></FileManagerToolbarSettings>
                     <FileManagerContextMenuSettings File="@_fileMenu" Folder="@_folderMenu" Layout="@_layoutMenu"></FileManagerContextMenuSettings>
@@ -665,7 +665,7 @@
             }
             else
             {
-                HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, NavigationManager.BaseUri + "api/Preview/GetPreview");
+                HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, Api.Base + "api/Preview/GetPreview");
                 docrequest.Content = new StringContent(JsonConvert.SerializeObject(new { Path = (fileDetails["filterPath"] + fileDetails["name"]) }), Encoding.UTF8, "application/json");
                 HttpResponseMessage docresponse = await Http.SendAsync(docrequest);
                 if (docresponse.IsSuccessStatusCode)
@@ -707,7 +707,7 @@
     }
     private async void Restore(object files)
     {
-        string url = NavigationManager.BaseUri + "api/Trash/Restore";
+        string url = Api.Base + "api/Trash/Restore";
         HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, url);
         request.Content = new StringContent(JsonConvert.SerializeObject(files), Encoding.UTF8, "application/json");
         HttpResponseMessage response = await Http.SendAsync(request);
@@ -719,7 +719,7 @@
     }
     private async void EmptyTrash()
     {
-        string url = NavigationManager.BaseUri + "api/Trash/EmptyTrash";
+        string url = Api.Base + "api/Trash/EmptyTrash";
         HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, url);
         HttpResponseMessage response = await Http.SendAsync(request);
         if (response.IsSuccessStatusCode)

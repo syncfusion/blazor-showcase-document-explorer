@@ -33,21 +33,22 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Syncfusion.Blazor.ImageEditor" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.Navigations" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.Inputs" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.FileManager" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.Buttons" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.Popups" Version="34.1.29" />
-	<PackageReference Include="Syncfusion.Blazor.SfPdfViewer" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.Themes" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Blazor.WordProcessor" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.DocIORenderer.Net.Core" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.Licensing" Version="34.1.29" />
-    <PackageReference Include="Syncfusion.PresentationRenderer.Net.Core" Version="34.1.29" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="14.2.1.1" />
+    <PackageReference Include="Syncfusion.Blazor.ImageEditor" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.Navigations" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.Inputs" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.FileManager" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.Buttons" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.Popups" Version="35.2.12" />
+	<PackageReference Include="Syncfusion.Blazor.SfPdfViewer" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Blazor.WordProcessor" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.DocIORenderer.Net.Core" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.Licensing" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.PresentationRenderer.Net.Core" Version="35.2.12" />
 	<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.2" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.2" />
-	  <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.1" />
+	  <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.150.1" />
   </ItemGroup>
 
   <ItemGroup>

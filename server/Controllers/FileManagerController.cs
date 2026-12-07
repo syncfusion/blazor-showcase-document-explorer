@@ -22,17 +22,17 @@ namespace DocumentExplorer.Controllers
     {
         private PhysicalFileProvider operation;
         private string basePath;
-        string root = "wwwroot\\Files";
+        string root = "wwwroot/Files";
         string rootPath;
         string virtualConnection;
         public FileManagerController(IWebHostEnvironment hostingEnvironment)
         {
             this.basePath = hostingEnvironment.ContentRootPath;
             this.operation = new PhysicalFileProvider();
-            if (basePath.EndsWith("\\"))
+            if (basePath.EndsWith(Path.DirectorySeparatorChar))
                 this.rootPath = this.basePath + this.root;
             else
-                this.rootPath = this.basePath + "\\" + this.root;
+                this.rootPath = this.basePath + "/" + this.root;
             this.operation.RootFolder(rootPath);
         }
         // Processing the File Manager operations
@@ -52,13 +52,13 @@ namespace DocumentExplorer.Controllers
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
 
-            if (basePath.EndsWith("\\"))
+            if (basePath.EndsWith(Path.DirectorySeparatorChar))
             {
-                virtualConnection = this.basePath + "wwwroot\\VirtualConnections";
+                virtualConnection = this.basePath + "wwwroot/VirtualConnections";
             }
             else
             {
-                virtualConnection = this.basePath + "\\wwwroot\\VirtualConnections";
+                virtualConnection = this.basePath + "/wwwroot/VirtualConnections";
             }
             DateTime currentTime = DateTime.Now;
             DateTime deletionThreshold = currentTime.AddHours(-24);
@@ -73,17 +73,17 @@ namespace DocumentExplorer.Controllers
                 //Create virtual  root directory
                 Directory.CreateDirectory(virtualConnection);
             }
-            string userID = virtualConnection + "\\" + connectionId + "\\Files";
-            string virtualUser = virtualConnection + "\\" + connectionId + "\\User";
-            string virtualTrash = virtualConnection + "\\" + connectionId + "\\Trash";
+            string userID = virtualConnection + "/" + connectionId + "/Files";
+            string virtualUser = virtualConnection + "/" + connectionId + "/User";
+            string virtualTrash = virtualConnection + "/" + connectionId + "/Trash";
             if (!Directory.Exists(userID))
             {
                 Directory.CreateDirectory(userID);
                 Directory.CreateDirectory(virtualUser);
                 Directory.CreateDirectory(virtualTrash);
                 CopyFolder(rootPath, userID);
-                CopyFolder(this.basePath + "\\wwwroot\\User", virtualUser);
-                CopyFolder(this.basePath + "\\wwwroot\\Trash", virtualTrash);
+                CopyFolder(this.basePath + "/wwwroot/User", virtualUser);
+                CopyFolder(this.basePath + "/wwwroot/Trash", virtualTrash);
             }
 
             //Set user directory as root
@@ -182,11 +182,11 @@ namespace DocumentExplorer.Controllers
         }
         public FileManagerResponse MoveToTrash(FileManagerDirectoryContent[] dataArray, string userId, String virtualConnection, string virtualUser)
         {
-            string jsonPath = virtualUser + "\\trash.json";
+            string jsonPath = virtualUser + "/trash.json";
             string jsonData = System.IO.File.ReadAllText(jsonPath);
             List<TrashContents> DeletedFiles = JsonConvert.DeserializeObject<List<TrashContents>>(jsonData) ?? new List<TrashContents>();
             PhysicalFileProvider trashOperation = new PhysicalFileProvider();
-            string root = virtualConnection + "\\" + userId;
+            string root = virtualConnection + "/" + userId;
             trashOperation.RootFolder(root);
             List<FileManagerDirectoryContent> deletedFiles = new List<FileManagerDirectoryContent>();
             foreach (FileManagerDirectoryContent data in dataArray)
@@ -237,8 +237,8 @@ namespace DocumentExplorer.Controllers
             }
             FileManagerResponse uploadResponse;
             PhysicalFileProvider uploadOperation = new PhysicalFileProvider();
-            string basePath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId;
-            string userID = this.basePath + "wwwroot\\VirtualConnections\\" + connectionId + "\\Files";
+            string basePath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId;
+            string userID = this.basePath + "wwwroot/VirtualConnections/" + connectionId + "/Files";
             uploadOperation.RootFolder(userID);
             uploadResponse = operation.Upload(path, uploadFiles, action, basePath, null);
             if (uploadResponse.Error != null)
@@ -275,8 +275,8 @@ namespace DocumentExplorer.Controllers
                 connectionId = Guid.NewGuid().ToString(); // Generate a new unique identifier
                 HttpContext.Session.SetString("ConnectionId", connectionId); // Store it in session
             }
-            string basePath = this.basePath + "\\wwwroot\\VirtualConnections\\" + connectionId +"\\User";
-            string jsonPath = basePath + "\\star.json";
+            string basePath = this.basePath + "/wwwroot/VirtualConnections/" + connectionId +"/User";
+            string jsonPath = basePath + "/star.json";
             StreamReader reader = new StreamReader(jsonPath);
             string jsonData = reader.ReadToEnd();
             reader.Dispose();

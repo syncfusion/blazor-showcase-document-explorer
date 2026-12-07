@@ -62,7 +62,7 @@
             if (SubPath != null)
             {
                 rootName = IO.Path.GetFileName(SubPath);
-                string rooturl = NavigationManager.BaseUri + "api/ZipViewer/Root";
+                string rooturl = Api.Base + "api/ZipViewer/Root";
                 HttpResponseMessage rootresponse = await Http.GetAsync(rooturl);
                 string root = await rootresponse.Content.ReadAsStringAsync();
                 if (rootresponse.IsSuccessStatusCode)
@@ -75,7 +75,7 @@
                 rootName = IO.Path.GetFileName(PreviewPath);
             }
             _topToolbar.RootName = rootName;
-            HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, NavigationManager.BaseUri + "api/Presentation/ConvertToPDF");
+            HttpRequestMessage docrequest = new HttpRequestMessage(HttpMethod.Post, Api.Base + "api/Presentation/ConvertToPDF");
             docrequest.Content = new StringContent(JsonConvert.SerializeObject(new { Path = PreviewPath, TargetPath = targetPath }), Encoding.UTF8, "application/json");
             HttpResponseMessage docresponse = await Http.SendAsync(docrequest);
             string output = await docresponse.Content.ReadAsStringAsync();

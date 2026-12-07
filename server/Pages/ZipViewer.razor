@@ -12,7 +12,7 @@
     </div>
     <div class="file-viewer">
         <SfFileManager @ref="_zipManager" TValue="FileManagerDirectoryContent" CssClass="e-zip" View="ViewType.Details" Path="@ViewerPath" RootAliasName="@RootName" Height="100%" AllowMultiSelection="false">
-            <FileManagerAjaxSettings Url=@(NavigationManager.BaseUri + "api/ZipViewer/FileOperations")
+            <FileManagerAjaxSettings Url=@(Api.Base + "api/ZipViewer/FileOperations")
                                      GetImageUrl=@(NavigationManager.BaseUri + "api/ZipViewer/GetImage")>
             </FileManagerAjaxSettings>
             <FileManagerNavigationPaneSettings Visible="false"></FileManagerNavigationPaneSettings>
@@ -68,7 +68,7 @@ private SfFileManager<FileManagerDirectoryContent> _zipManager;
             _topToolbar.RootName = RootName = Name;
             isRootNameChange = true;
         }
-        string url = NavigationManager.BaseUri + "api/ZipViewer/ExtractZip";
+        string url = Api.Base + "api/ZipViewer/ExtractZip";
         HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, url);
         request.Content = new StringContent(JsonConvert.SerializeObject(new { Path = PreviewPath }), Encoding.UTF8, "application/json");
         HttpResponseMessage response = await Http.SendAsync(request);
